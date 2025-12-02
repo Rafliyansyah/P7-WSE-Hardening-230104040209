@@ -33,6 +33,9 @@ Resource yang digunakan berdasarkan digit akhir NIM adalah **`tasks`**, yang mer
 ---
 
 ## 📁 Struktur Folder
+
+```
+
 UTS-WSE-230104040209/
 │
 ├── app.js
@@ -52,12 +55,14 @@ UTS-WSE-230104040209/
 │   ├── get-all.png
 │   ├── get-by-id.png
 │   ├── post.png
+│   ├── post-validation-error.png
 │   ├── put.png
 │   ├── delete.png
 │   └── info.png
 │
 └── README.md
 
+````
 
 ---
 
@@ -67,21 +72,23 @@ UTS-WSE-230104040209/
    ```bash
    npm install
    npm run dev
+````
+
 3. Akses API di browser atau Postman:
-   [http://localhost:3000/api/tasks]
+   [http://localhost:3000/api/tasks](http://localhost:3000/api/tasks)
 
 ---
 
 ## 🌐 Daftar Endpoint RESTful API
 
-| Method | Endpoint | Deskripsi | Status Code |
-|--------|-----------|------------|--------------|
-| GET | `/api/tasks` | Ambil semua data tugas | 200 |
-| GET | `/api/tasks/:id` | Ambil data berdasarkan ID | 200 / 404 |
-| POST | `/api/tasks` | Tambah data baru | 201 / 400 |
-| PUT | `/api/tasks/:id` | Update data berdasarkan ID | 200 / 400 / 404 |
-| DELETE | `/api/tasks/:id` | Hapus data | 204 / 404 |
-| GET | `/api/info` | Informasi API | 200 |
+| Method | Endpoint         | Deskripsi                  | Status Code     |
+| ------ | ---------------- | -------------------------- | --------------- |
+| GET    | `/api/tasks`     | Ambil semua data tugas     | 200             |
+| GET    | `/api/tasks/:id` | Ambil data berdasarkan ID  | 200 / 404       |
+| POST   | `/api/tasks`     | Tambah data baru           | 201 / 400       |
+| PUT    | `/api/tasks/:id` | Update data berdasarkan ID | 200 / 400 / 404 |
+| DELETE | `/api/tasks/:id` | Hapus data                 | 204 / 404       |
+| GET    | `/api/info`      | Informasi API              | 200             |
 
 ---
 
@@ -93,31 +100,55 @@ UTS-WSE-230104040209/
   "deadline": "2025-11-25",
   "status": "pending"
 }
+```
 
+---
 
 ## 📸 Screenshot Hasil Uji di Postman
 
 ### 1️⃣ GET Semua Data
-![GET All](./screenshots/get-all.png)
+
+![GET All](screenshots/get-all.png)
 
 ### 2️⃣ GET Berdasarkan ID
-![GET By ID](./screenshots/get-by-id.png)
+
+![GET By ID](screenshots/get-by-id.png)
 
 ### 3️⃣ POST Data Baru
-![POST Task](./screenshots/post.png)
+
+![POST Task](screenshots/post.png)
 
 ### ⚠️ POST Validation Error (Field 'title' kosong)
-![POST Validation Error](./screenshots/post-validation-error.png)
+
+![POST Validation Error](screenshots/post-validation-error.png)
 
 > Contoh hasil validasi ketika field `title` tidak diisi.
 > API memberikan response dengan status `400 Bad Request` dan pesan error:
 > `"Field 'title' wajib diisi"`
 
 ### 4️⃣ PUT Update Data
-![PUT Task](./screenshots/put.png)
+
+![PUT Task](screenshots/put.png)
 
 ### 5️⃣ DELETE Data
-![DELETE Task](./screenshots/delete.png)
+
+![DELETE Task](screenshots/delete.png)
 
 ### 6️⃣ INFO Endpoint
-![INFO API](./screenshots/info.png)
+
+![INFO API](screenshots/info.png)
+
+````
+
+---
+
+## ✨ Penjelasan Perbaikan
+
+| Bagian | Perbaikan | Alasan |
+|--------|------------|--------|
+| Struktur Folder | Dimasukkan ke dalam blok kode (``` ... ```) | Supaya tampil seperti pohon folder rapi |
+| Blok JSON | Ditutup dengan ``` di bawahnya | Di versi kamu tadi bloknya belum ditutup, jadi bagian bawahnya ikut ke dalam blok |
+| Link API | Dibuat `[teks](url)` | Agar bisa diklik langsung di preview |
+| Path Gambar | Diganti dari `./screenshots/...` ke `screenshots/...` | Lebih stabil di Windows & VS Code |
+| Spasi antar bagian | Ditambah baris kosong (`Enter`) | Biar ada jarak antar judul dan konten |
+| Screenshot tambahan | Tambahkan `post-validation-error.png` di struktur folder | Biar sesuai sama hasil tesmu di Postman |
